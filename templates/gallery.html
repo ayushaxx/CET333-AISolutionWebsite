@@ -1,0 +1,454 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5" style="margin-top: 60px; background: #0a0a0c; min-height: 100vh;">
+  
+  <!-- Minimalist Header Design -->
+  <div class="row mb-5 justify-content-center">
+    <div class="col-xl-6 text-center">
+      <div class="d-inline-flex align-items-center gap-2 mb-2">
+        <span style="width: 6px; height: 6px; background-color: #6366f1; border-radius: 50%;"></span>
+        <span style="font-family: 'Inter', sans-serif; color: #6366f1; font-weight: 600; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;">Exhibition Space</span>
+      </div>
+      <h1 class="fw-light text-white tracking-tight mb-3" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.75rem;">Our Gallery</h1>
+      <p style="color: #8e929e; font-size: 1rem; line-height: 1.6;">
+        A curated display of chronological production archives and impending pipeline designs.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: Promotional Events - Interactive Cinematic Strips -->
+  <div class="container px-0 mb-5 pb-4">
+    <div class="row align-items-center mb-4">
+      <div class="col-auto">
+        <h2 class="text-white fw-light m-0" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; letter-spacing: -0.5px;">Promotional Events</h2>
+      </div>
+      <div class="col"><hr style="border-color: rgba(255,255,255,0.08);"></div>
+    </div>
+
+    <!-- Asymmetric Staggered Row -->
+    <div class="row g-4 align-items-stretch">
+      <!-- Image 1: Landscape Focus -->
+      <div class="col-lg-5 col-md-12">
+        <div class="cinematic-frame focus-card long-view">
+          <div class="reveal-overlay"></div>
+          <img src="{% static 'img/pi11.jpg' %}" alt="Promotional Event 01">
+        </div>
+      </div>
+      <!-- Image 2: Tall Profile -->
+      <div class="col-lg-3 col-md-6">
+        <div class="cinematic-frame tall-view">
+          <div class="reveal-overlay"></div>
+          <img src="{% static 'img/pi2.jpg' %}" alt="Promotional Event 02">
+        </div>
+      </div>
+      <!-- Image 3: Matching Balanced Square -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cinematic-frame dynamic-view">
+          <div class="reveal-overlay"></div>
+          <img src="{% static 'img/pi33.jpg' %}" alt="Promotional Event 03">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Upcoming Developments - Horizontal Wide Deck Elements -->
+  <div class="container px-0 pt-4">
+    <div class="row align-items-center mb-4">
+      <div class="col-auto">
+        <h2 class="text-white fw-light m-0" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; letter-spacing: -0.5px;">Upcoming Developments</h2>
+      </div>
+      <div class="col"><hr style="border-color: rgba(255,255,255,0.08);"></div>
+    </div>
+
+    <!-- Linear Horizon Stack -->
+    <div class="row g-4">
+      <!-- Project Module 1 -->
+      <div class="col-12 col-md-4">
+        <div class="horizon-module">
+          <div class="horizon-media">
+            <img src="{% static 'img/pi1.jpg' %}" alt="Upcoming Project 1">
+            <div class="badge-pill">INITIAL COMPILE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Module 2 -->
+      <div class="col-12 col-md-4">
+        <div class="horizon-module">
+          <div class="horizon-media">
+            <img src="{% static 'img/pi44.jpg' %}" alt="Upcoming Project 2">
+            <div class="badge-pill">MODEL TRAINING</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Module 3 -->
+      <div class="col-12 col-md-4">
+        <div class="horizon-module">
+          <div class="horizon-media">
+            <img src="{% static 'img/pi5.jpg' %}" alt="Upcoming Project 3">
+            <div class="badge-pill">SYSTEM DEPLOYMENT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHATBOT COMPONENT -->
+  <div class="chatbot-container">
+    <button class="chat-bubble-toggle" id="chatToggleBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.119 2 11.2c0 2.525 1.085 4.811 2.859 6.467-.253.992-.93 2.766-1.025 3.012-.11.282.083.585.382.522 2.86-.606 4.708-1.583 5.485-2.032A12.44 12.44 0 0012 20.4c5.523 0 10-4.119 10-9.2C22 6.119 17.523 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+      </svg>
+    </button>
+
+    <div class="terminal-box" id="terminalWindow">
+      <div class="terminal-header">
+        <span class="terminal-title">Support Assistant</span>
+        <button class="terminal-close" id="chatCloseBtn">×</button>
+      </div>
+      <div class="terminal-body" id="chatLog">
+        <div class="msg-block msg-ai">
+          System operational. I am Core Assistant. How can I help you optimize your infrastructure configurations today?
+        </div>
+      </div>
+      <div class="terminal-footer">
+        <input type="text" id="userInput" class="terminal-input" placeholder="Type your message here..." autocomplete="off">
+        <button id="sendBtn" class="terminal-btn">ASK</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Premium Minimalistic Core Architecture Styles -->
+<style>
+  /* Cinematic Frame System */
+  .cinematic-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #121214;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    height: 100%;
+    min-height: 450px;
+  }
+  
+  /* Layout Sizing Adjustments for Asymmetry */
+  @media (min-width: 992px) {
+    .long-view { height: 480px; }
+    .tall-view { height: 480px; }
+    .dynamic-view { height: 480px; }
+  }
+
+  .cinematic-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%) brightness(0.85);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+  }
+
+  .reveal-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,12,0.4) 0%, transparent 60%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Hover Mechanics */
+  .cinematic-frame:hover {
+    transform: scale(1.015);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  
+  .cinematic-frame:hover img {
+    transform: scale(1.04);
+    filter: grayscale(0%) brightness(1);
+  }
+
+  /* Horizon Module System */
+  .horizon-module {
+    background: #111113;
+    border-radius: 14px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: border-color 0.4s ease, transform 0.4s ease;
+  }
+
+  .horizon-media {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 520px; /* Expansive layout dimensions */
+    background: #18181b;
+  }
+
+  .horizon-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+
+  /* Pill Metadata Overlays */
+  .badge-pill {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0a0a0c;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 3;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Interactive Hover states for Bottom Section */
+  .horizon-module:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-4px);
+  }
+
+  .horizon-module:hover .horizon-media img {
+    transform: scale(1.03);
+    filter: brightness(0.95);
+  }
+
+  .horizon-module:hover .badge-pill {
+    background: #6366f1;
+    color: #ffffff;
+  }
+
+  /* Mobile/Tablet Adjustments */
+  @media (max-width: 991px) {
+    .cinematic-frame {
+      min-height: 380px;
+      height: 380px;
+    }
+    .horizon-media {
+      height: 400px;
+    }
+  }
+
+  /* ==========================================
+     STYLING FOR FLOATING CHAT TERMINAL 
+     ========================================== */
+  .chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99999;
+    font-family: monospace;
+  }
+
+  .chat-bubble-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan, #00f2fe), var(--neon-violet, #9d4ede));
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .chat-bubble-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+  }
+
+  .chat-bubble-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .terminal-box {
+    display: none;
+    width: 380px;
+    height: 480px;
+    background: rgba(11, 11, 20, 0.95);
+    border: 1px solid var(--neon-cyan, #00f2fe);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    border-radius: 6px;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+  }
+
+  .terminal-header {
+    background: rgba(22, 22, 36, 0.9);
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .terminal-title {
+    color: var(--neon-cyan, #00f2fe);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .terminal-close {
+    background: none;
+    border: none;
+    color: #7e7e9a;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+  .terminal-close:hover {
+    color: #ff4a4a;
+  }
+
+  .terminal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .msg-block {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: rgba(157, 78, 221, 0.2);
+    border: 1px solid var(--neon-violet, #9d4ede);
+    color: #fff;
+  }
+  .msg-ai {
+    align-self: flex-start;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: #e0e0ff;
+  }
+
+  .terminal-footer {
+    padding: 10px;
+    background: rgba(6, 6, 12, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-input {
+    flex: 1;
+    background: #05050a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  .terminal-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan, #00f2fe);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  }
+
+  .terminal-btn {
+    background: transparent;
+    color: var(--neon-cyan, #00f2fe);
+    border: 1px solid var(--neon-cyan, #00f2fe);
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+  }
+  .terminal-btn:hover {
+    background: var(--neon-cyan, #00f2fe);
+    color: #05050a;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const chatToggleBtn = document.getElementById("chatToggleBtn");
+    const terminalWindow = document.getElementById("terminalWindow");
+    const chatCloseBtn = document.getElementById("chatCloseBtn");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatLog = document.getElementById("chatLog");
+
+    // Open / Close Terminal functions
+    chatToggleBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "flex";
+    });
+    chatCloseBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "none";
+    });
+
+    // Send Message to Django view
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Append user query to logs
+      const userMsg = document.createElement("div");
+      userMsg.className = "msg-block msg-user";
+      userMsg.innerText = text;
+      chatLog.appendChild(userMsg);
+      userInput.value = "";
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      // Append temporary loader message
+      const loaderMsg = document.createElement("div");
+      loaderMsg.className = "msg-block msg-ai";
+      loaderMsg.innerText = "Processing pipeline connection...";
+      chatLog.appendChild(loaderMsg);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      try {
+        // Fetch route pointing straight to /api/chat/ mapping view
+        const response = await fetch("/api/chat/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+        // Replace loader message with real API response text
+        loaderMsg.innerText = data.reply;
+      } catch (error) {
+        loaderMsg.innerText = "Connection lost. Please ensure environment endpoint is online.";
+      }
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Action triggers
+    sendBtn.addEventListener("click", sendMessage);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  });
+</script>
+{% endblock content %}

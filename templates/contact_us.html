@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 60px; background: #05050a;">
+
+  <!-- TOP HEADER SECTION -->
+  <div class="row mb-5 text-center">
+    <div class="col-md-8 mx-auto">
+      <span class="text-uppercase tracking-wider small fw-bold font-monospace" style="letter-spacing: 2px; color: #7e7e9a;">// STATUS: ONLINE</span>
+      <h1 class="display-5 fw-bold text-white mt-2 mb-3 font-monospace" style="text-shadow: 0 0 15px rgba(0,242,254,0.3);">AI-Solution Hub</h1>
+      <p class="lead" style="color: #e0e0ff; font-size: 1rem;">
+        We build clean, straightforward software tools designed to speed up your everyday workflows and keep your business running smoothly.
+      </p>
+      <div class="mx-auto mt-4" style="width: 60px; height: 3px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet)); border-radius: 2px; box-shadow: 0 0 10px rgba(0,242,254,0.5);"></div>
+    </div>
+  </div>
+
+  <!-- MAIN BODY SPLIT -->
+  <div class="row g-5 align-items-stretch">
+    
+    <!-- Left Column: Quick Contact Info Card -->
+    <div class="col-lg-4">
+      <div class="p-4 p-xl-5 h-100 rounded-4 shadow-sm d-flex flex-column justify-content-between" style="background: rgba(5, 5, 10, 0.8); border: 1px solid rgba(255, 255, 255, 0.04);">
+        <div>
+          <h4 class="fw-bold text-white mb-4 font-monospace" style="font-size: 1.25rem;">Contact Information</h4>
+          
+          <div class="mb-4 font-monospace">
+            <div class="text-uppercase small fw-bold mb-1" style="font-size: 0.75rem; color: #7e7e9a;">Location</div>
+            <div class="text-white fw-medium">Sunderland, UK</div>
+          </div>
+          
+          <div class="mb-4 font-monospace">
+            <div class="text-uppercase small fw-bold mb-1" style="font-size: 0.75rem; color: #7e7e9a;">Contact Number</div>
+            <div class="text-white fw-medium">+44 123 456 789</div>
+          </div>
+          
+          <div class="mb-4 font-monospace">
+            <div class="text-uppercase small fw-bold mb-1" style="font-size: 0.75rem; color: #7e7e9a;">Email</div>
+            <div class="text-white fw-medium">info@ai-solution.com</div>
+          </div>
+          
+          <div class="mb-0 font-monospace">
+            <div class="text-uppercase small fw-bold mb-1" style="font-size: 0.75rem; color: #7e7e9a;">Website</div>
+            <a href="https://www.ai-solution.com" target="_blank" class="text-decoration-none fw-semibold" style="color: var(--neon-cyan); text-shadow: 0 0 8px rgba(0,242,254,0.3);">www.ai-solution.com</a>
+          </div>
+        </div>
+        
+        <div class="pt-4 mt-4 border-top font-monospace" style="border-top: 1px solid rgba(255,255,255,0.05) !important;">
+          <p class="small text-muted m-0" style="color: #7e7e9a !important;">Responses usually arrive within 24 business hours.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Minimalist Message Form Card -->
+    <div class="col-lg-8">
+      <div class="p-4 p-xl-5 rounded-4 shadow-sm" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-top: 3px solid var(--neon-cyan);">
+        <h4 class="fw-bold text-white mb-4 font-monospace" style="font-size: 1.25rem;">Get in Touch</h4>
+        
+        <form method="post" novalidate>
+          {% csrf_token %}
+          
+          {% if messages %}
+            {% for message in messages %}
+              <script>
+                alert("{{ message|escapejs }}");
+              </script>
+            {% endfor %}
+          {% endif %}
+          
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for field in form %}
+              <div class="col-12 {% if field.field.widget.input_type != 'textarea' and forloop.counter <= 2 %}col-md-6{% endif %} mb-2">
+                <label class="form-label small fw-bold text-white mb-2 font-monospace text-uppercase tracking-wider">
+                  {{ field.label }}
+                </label>
+                
+                <div class="cyber-input-wrapper">
+                  {{ field }}
+                </div>
+                
+                {% if field.errors %}
+                  <div class="text-danger small mt-2 font-monospace fw-bold">
+                    <i class="fas fa-exclamation-triangle me-1"></i> ERROR: {{ field.errors|striptags }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          
+          <div class="d-flex justify-content-end mt-4 pt-2">
+            <button type="submit" class="btn btn-transmit-trigger px-5 py-3 fw-bold">
+              Submit Message <i class="fas fa-envelope ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="row mt-5 pt-4 border-top" style="border-top: 1px solid rgba(255,255,255,0.05) !important;">
+    <div class="col-12 text-center text-md-end">
+      <span class="font-monospace text-white-50 small">SECURE CONNECTION VERIFIED</span>
+    </div>
+  </div>
+
+  <!-- FLOATING CHATBOT COMPONENT -->
+  <div class="chatbot-container">
+    <button class="chat-bubble-toggle" id="chatToggleBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.119 2 11.2c0 2.525 1.085 4.811 2.859 6.467-.253.992-.93 2.766-1.025 3.012-.11.282.083.585.382.522 2.86-.606 4.708-1.583 5.485-2.032A12.44 12.44 0 0012 20.4c5.523 0 10-4.119 10-9.2C22 6.119 17.523 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+      </svg>
+    </button>
+
+    <div class="terminal-box" id="terminalWindow">
+      <div class="terminal-header">
+        <span class="terminal-title">Support Assistant</span>
+        <button class="terminal-close" id="chatCloseBtn">×</button>
+      </div>
+      <div class="terminal-body" id="chatLog">
+        <div class="msg-block msg-ai">
+          System operational. I am Core Assistant. How can I help you optimize your infrastructure configurations today?
+        </div>
+      </div>
+      <div class="terminal-footer">
+        <input type="text" id="userInput" class="terminal-input" placeholder="Type your message here..." autocomplete="off">
+        <button id="sendBtn" class="terminal-btn">ASK</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  /* Dynamic Cyber Input Override Styles */
+  .cyber-input-wrapper input, 
+  .cyber-input-wrapper textarea, 
+  .cyber-input-wrapper select {
+    width: 100%;
+    background: #05050a !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    color: #ffffff !important; 
+    font-family: monospace !important;
+    font-size: 0.95rem !important;
+    transition: all 0.25s ease-in-out !important;
+  }
+
+  .cyber-input-wrapper input::placeholder,
+  .cyber-input-wrapper textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .cyber-input-wrapper input:focus, 
+  .cyber-input-wrapper textarea:focus {
+    outline: none !important;
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 14px rgba(0, 242, 254, 0.25) !important;
+    background: #0a0a14 !important;
+  }
+
+  /* High Contrast Gradient Glow Submit Button */
+  .btn-transmit-trigger {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet)); 
+    color: #05050a !important; 
+    border: none; 
+    font-size: 0.95rem; 
+    letter-spacing: 1px; 
+    font-family: monospace; 
+    border-radius: 6px; 
+    box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3); 
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-transmit-trigger:hover {
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.65);
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+  .btn-transmit-trigger:active {
+    transform: translateY(0);
+  }
+
+  /* ==========================================
+     STYLING FOR FLOATING CHAT TERMINAL 
+     ========================================== */
+  .chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99999;
+    font-family: monospace;
+  }
+
+  .chat-bubble-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .chat-bubble-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+  }
+
+  .chat-bubble-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .terminal-box {
+    display: none;
+    width: 380px;
+    height: 480px;
+    background: rgba(11, 11, 20, 0.95);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    border-radius: 6px;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+  }
+
+  .terminal-header {
+    background: rgba(22, 22, 36, 0.9);
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .terminal-title {
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .terminal-close {
+    background: none;
+    border: none;
+    color: #7e7e9a;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+  .terminal-close:hover {
+    color: #ff4a4a;
+  }
+
+  .terminal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .msg-block {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: rgba(157, 78, 221, 0.2);
+    border: 1px solid var(--neon-violet);
+    color: #fff;
+  }
+  .msg-ai {
+    align-self: flex-start;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: #e0e0ff;
+  }
+
+  .terminal-footer {
+    padding: 10px;
+    background: rgba(6, 6, 12, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-input {
+    flex: 1;
+    background: #05050a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  .terminal-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  }
+
+  .terminal-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+  }
+  .terminal-btn:hover {
+    background: var(--neon-cyan);
+    color: #05050a;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const chatToggleBtn = document.getElementById("chatToggleBtn");
+    const terminalWindow = document.getElementById("terminalWindow");
+    const chatCloseBtn = document.getElementById("chatCloseBtn");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatLog = document.getElementById("chatLog");
+
+    // Open / Close Terminal functions
+    chatToggleBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "flex";
+    });
+    chatCloseBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "none";
+    });
+
+    // Send Message to Django view
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Append user query to logs
+      const userMsg = document.createElement("div");
+      userMsg.className = "msg-block msg-user";
+      userMsg.innerText = text;
+      chatLog.appendChild(userMsg);
+      userInput.value = "";
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      // Append temporary loader message
+      const loaderMsg = document.createElement("div");
+      loaderMsg.className = "msg-block msg-ai";
+      loaderMsg.innerText = "Processing pipeline connection...";
+      chatLog.appendChild(loaderMsg);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      try {
+        // Fetch route pointing straight to /api/chat/ mapping view
+        const response = await fetch("/api/chat/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+        // Replace loader message with real API response text
+        loaderMsg.innerText = data.reply;
+      } catch (error) {
+        loaderMsg.innerText = "Connection lost. Please ensure environment endpoint is online.";
+      }
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Action triggers
+    sendBtn.addEventListener("click", sendMessage);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  });
+</script>
+{% endblock content %}

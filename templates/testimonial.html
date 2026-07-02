@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Unified Header Section Wrapper -->
+<section class="text-center py-5 position-relative" style="background: #05050a; border-bottom: 1px solid rgba(255, 255, 255, 0.05); margin-top: 60px;">
+  <div class="container py-4">
+    <h2 class="fw-bold display-5 mb-3 text-white" style="font-family: 'Space Grotesk', sans-serif;">Client Testimonials</h2>
+    <p class="lead mx-auto" style="max-width: 680px; color: #b2b2d0; font-size: 1.05rem;">
+      See how founders, executives, and tech leaders optimize their operations and scale business systems with our solutions.
+    </p>
+  </div>
+</section>
+
+<!-- Content Block Shell -->
+<section class="py-5" style="background: #05050a;">
+  <div class="container">
+    <div class="d-flex flex-column gap-5">
+
+      <!-- Testimonial 2 (Left Aligned Card / Right Image Frame) -->
+      <div class="row g-4 align-items-stretch component-solution-deck">
+        <div class="col-lg-8">
+          <div class="p-4 p-md-5 rounded-3 h-100 solution-main-card" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid var(--neon-cyan);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h3 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;">Heena</h3>
+                <span class="font-monospace small" style="color: var(--neon-cyan);">CEO // NextWave Tech</span>
+              </div>
+              <div class="font-monospace px-3 py-1 rounded" style="background: rgba(0, 242, 254, 0.05); color: var(--neon-cyan); border: 1px solid rgba(0, 242, 254, 0.15); font-size: 0.85rem;">5.0 ★</div>
+            </div>
+            <p class="mb-0 mt-3" style="color: #e0e0ff; line-height: 1.7; font-size: 1rem; font-style: italic;">
+              “Exceptional service and a very reliable support team.”
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="cyber-media-frame rounded-3 h-100 p-2 position-relative d-flex flex-column justify-content-center" style="background: rgba(11, 11, 20, 0.4); border: 1px solid rgba(255, 255, 255, 0.03);">
+            <img src="{% static 'img/Heenaa.jpg' %}" class="img-fluid rounded w-100" style="height: 220px; object-fit: cover; filter: brightness(0.7) contrast(1.15);" alt="Heena Profile">
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 (Right Aligned Card / Left Image Frame) -->
+      <div class="row g-4 align-items-stretch component-solution-deck">
+        <div class="col-lg-4 order-lg-1 order-2">
+          <div class="cyber-media-frame rounded-3 h-100 p-2 position-relative d-flex flex-column justify-content-center" style="background: rgba(11, 11, 20, 0.4); border: 1px solid rgba(255, 255, 255, 0.03);">
+            <img src="{% static 'img/anjana.jpg' %}" class="img-fluid rounded w-100" style="height: 220px; object-fit: cover; filter: brightness(0.7) contrast(1.15);" alt="Anjana Profile">
+          </div>
+        </div>
+        <div class="col-lg-8 order-lg-2 order-1">
+          <div class="p-4 p-md-5 rounded-3 h-100 solution-main-card" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-right: 4px solid var(--neon-violet);">
+            <div class="d-flex align-items-center justify-content-between mb-3 flex-row-reverse text-lg-end">
+              <div>
+                <h3 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;">Anjana</h3>
+                <span class="font-monospace small" style="color: var(--neon-violet);">BOD // PeopleFirst Inc.</span>
+              </div>
+              <div class="font-monospace px-3 py-1 rounded" style="background: rgba(157, 78, 221, 0.05); color: var(--neon-violet); border: 1px solid rgba(157, 78, 221, 0.15); font-size: 0.85rem;">4.0 ★</div>
+            </div>
+            <p class="mb-0 mt-3 text-lg-end" style="color: #e0e0ff; line-height: 1.7; font-size: 1rem; font-style: italic;">
+              “Helped our HR department with automated AI responses. Huge time saver!”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 (Left Aligned Card / Right Image Frame) -->
+      <div class="row g-4 align-items-stretch component-solution-deck">
+        <div class="col-lg-8">
+          <div class="p-4 p-md-5 rounded-3 h-100 solution-main-card" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #2ed573;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h3 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;">Lee Soon-jae</h3>
+                <span class="font-monospace small" style="color: #2ed573;">HR Head // GlobalWorks</span>
+              </div>
+              <div class="font-monospace px-3 py-1 rounded" style="background: rgba(46, 213, 115, 0.05); color: #2ed573; border: 1px solid rgba(46, 213, 115, 0.15); font-size: 0.85rem;">5.0 ★</div>
+            </div>
+            <p class="mb-0 mt-3" style="color: #e0e0ff; line-height: 1.7; font-size: 1rem; font-style: italic;">
+              “Their AI-powered recruitment tools reduced hiring time by 40%.”
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="cyber-media-frame rounded-3 h-100 p-2 position-relative d-flex flex-column justify-content-center" style="background: rgba(11, 11, 20, 0.4); border: 1px solid rgba(255, 255, 255, 0.03);">
+            <img src="{% static 'img/ceo22.jpg' %}" class="img-fluid rounded w-100" style="height: 220px; object-fit: cover; filter: brightness(0.7) contrast(1.15);" alt="Lee Soon-jae Profile">
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 5 (Right Aligned Card / Left Image Frame) -->
+      <div class="row g-4 align-items-stretch component-solution-deck">
+        <div class="col-lg-4 order-lg-1 order-2">
+          <div class="cyber-media-frame rounded-3 h-100 p-2 position-relative d-flex flex-column justify-content-center" style="background: rgba(11, 11, 20, 0.4); border: 1px solid rgba(255, 255, 255, 0.03);">
+            <img src="{% static 'img/ceo333.jpg' %}" class="img-fluid rounded w-100" style="height: 220px; object-fit: cover; filter: brightness(0.7) contrast(1.15);" alt="Hanni Profile">
+          </div>
+        </div>
+        <div class="col-lg-8 order-lg-2 order-1">
+          <div class="p-4 p-md-5 rounded-3 h-100 solution-main-card" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-right: 4px solid var(--neon-cyan);">
+            <div class="d-flex align-items-center justify-content-between mb-3 flex-row-reverse text-lg-end">
+              <div>
+                <h3 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;">Hanni</h3>
+                <span class="font-monospace small" style="color: var(--neon-cyan);">Designer // BrightTech</span>
+              </div>
+              <div class="font-monospace px-3 py-1 rounded" style="background: rgba(0, 242, 254, 0.05); color: var(--neon-cyan); border: 1px solid rgba(0, 242, 254, 0.15); font-size: 0.85rem;">5.0 ★</div>
+            </div>
+            <p class="mb-0 mt-3 text-lg-end" style="color: #e0e0ff; line-height: 1.7; font-size: 1rem; font-style: italic;">
+              “AI-Solution gave us real-time insights that boosted our decision-making.”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 6 (Left Aligned Card / Right Image Frame) -->
+      <div class="row g-4 align-items-stretch component-solution-deck">
+        <div class="col-lg-8">
+          <div class="p-4 p-md-5 rounded-3 h-100 solution-main-card" style="background: rgba(11, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid var(--neon-violet);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h3 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;">Lily</h3>
+                <span class="font-monospace small" style="color: var(--neon-violet);">Manager // InnovateX</span>
+              </div>
+              <div class="font-monospace px-3 py-1 rounded" style="background: rgba(157, 78, 221, 0.05); color: var(--neon-violet); border: 1px solid rgba(157, 78, 221, 0.15); font-size: 0.85rem;">4.0 ★</div>
+            </div>
+            <p class="mb-0 mt-3" style="color: #e0e0ff; line-height: 1.7; font-size: 1rem; font-style: italic;">
+              “We were able to scale our operations smoothly with automation solutions.”
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="cyber-media-frame rounded-3 h-100 p-2 position-relative d-flex flex-column justify-content-center" style="background: rgba(11, 11, 20, 0.4); border: 1px solid rgba(255, 255, 255, 0.03);">
+            <img src="{% static 'img/ceo44.jpg' %}" class="img-fluid rounded w-100" style="height: 220px; object-fit: cover; filter: brightness(0.7) contrast(1.15);" alt="Lily  Profile">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Call To Action System Section -->
+<section class="py-5" style="background: #05050a; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+  <div class="container text-center py-2">
+    <div class="p-4 p-md-5 mx-auto rounded-3 position-relative overflow-hidden" style="background: rgba(11, 11, 20, 0.8); border: 1px solid rgba(255, 255, 255, 0.06); max-width: 850px;">
+      <div class="position-absolute top-0 start-0 w-100" style="height: 2px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));"></div>
+      
+      <h4 class="text-white fw-bold mb-3" style="font-size: 1.5rem; font-family: 'Space Grotesk', sans-serif;">Want to leave a review?</h4>
+      
+      <p class="mb-4 text-white" style="font-size: 1.2rem; font-weight: 400; letter-spacing: 0.3px; text-shadow: 0 2px 10px rgba(255,255,255,0.1);">
+        Share your workspace deployment story with the engineering community.
+      </p>
+      
+      <a href="{% url 'contact_form' %}" class="btn btn-transmit-trigger px-5 py-3 fw-bold text-uppercase">
+        Submit Testimonial <i class="fas fa-angle-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING CHATBOT COMPONENT -->
+<div class="chatbot-container">
+  <button class="chat-bubble-toggle" id="chatToggleBtn">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.119 2 11.2c0 2.525 1.085 4.811 2.859 6.467-.253.992-.93 2.766-1.025 3.012-.11.282.083.585.382.522 2.86-.606 4.708-1.583 5.485-2.032A12.44 12.44 0 0012 20.4c5.523 0 10-4.119 10-9.2C22 6.119 17.523 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+    </svg>
+  </button>
+
+  <div class="terminal-box" id="terminalWindow">
+    <div class="terminal-header">
+      <span class="terminal-title">Support Assistant</span>
+      <button class="terminal-close" id="chatCloseBtn">×</button>
+    </div>
+    <div class="terminal-body" id="chatLog">
+      <div class="msg-block msg-ai">
+        System operational. I am Core Assistant. How can I help you optimize your infrastructure configurations today?
+      </div>
+    </div>
+    <div class="terminal-footer">
+      <input type="text" id="userInput" class="terminal-input" placeholder="Type your message here..." autocomplete="off">
+      <button id="sendBtn" class="terminal-btn">ASK</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Hover effects for case cards */
+  .solution-main-card {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .component-solution-deck:hover .solution-main-card {
+    background: rgba(15, 15, 30, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  
+  .cyber-media-frame {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .component-solution-deck:hover .cyber-media-frame {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(11, 11, 20, 0.6) !important;
+  }
+  .component-solution-deck:hover .cyber-media-frame img {
+    filter: brightness(0.95) contrast(1.05) !important;
+  }
+
+  /* Interactive Button Styles */
+  .btn-transmit-trigger {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet)); 
+    color: #05050a !important; 
+    border: none; 
+    font-size: 0.85rem; 
+    letter-spacing: 1px; 
+    font-family: sans-serif; 
+    border-radius: 4px; 
+    box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2); 
+    transition: all 0.25s ease-in-out;
+  }
+  .btn-transmit-trigger:hover {
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
+
+  /* ==========================================
+     STYLING FOR FLOATING CHAT TERMINAL 
+     ========================================== */
+  .chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99999;
+    font-family: monospace;
+  }
+
+  .chat-bubble-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .chat-bubble-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+  }
+
+  .chat-bubble-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .terminal-box {
+    display: none;
+    width: 380px;
+    height: 480px;
+    background: rgba(11, 11, 20, 0.95);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    border-radius: 6px;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+  }
+
+  .terminal-header {
+    background: rgba(22, 22, 36, 0.9);
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .terminal-title {
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .terminal-close {
+    background: none;
+    border: none;
+    color: #7e7e9a;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+  .terminal-close:hover {
+    color: #ff4a4a;
+  }
+
+  .terminal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .msg-block {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: rgba(157, 78, 221, 0.2);
+    border: 1px solid var(--neon-violet);
+    color: #fff;
+  }
+  .msg-ai {
+    align-self: flex-start;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: #e0e0ff;
+  }
+
+  .terminal-footer {
+    padding: 10px;
+    background: rgba(6, 6, 12, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-input {
+    flex: 1;
+    background: #05050a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  .terminal-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  }
+
+  .terminal-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+  }
+  .terminal-btn:hover {
+    background: var(--neon-cyan);
+    color: #05050a;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const chatToggleBtn = document.getElementById("chatToggleBtn");
+    const terminalWindow = document.getElementById("terminalWindow");
+    const chatCloseBtn = document.getElementById("chatCloseBtn");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatLog = document.getElementById("chatLog");
+
+    // Open / Close Terminal functions
+    chatToggleBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "flex";
+    });
+    chatCloseBtn.addEventListener("click", () => {
+      terminalWindow.style.display = "none";
+    });
+
+    // Send Message to Django view
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Append user query to logs
+      const userMsg = document.createElement("div");
+      userMsg.className = "msg-block msg-user";
+      userMsg.innerText = text;
+      chatLog.appendChild(userMsg);
+      userInput.value = "";
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      // Append temporary loader message
+      const loaderMsg = document.createElement("div");
+      loaderMsg.className = "msg-block msg-ai";
+      loaderMsg.innerText = "Processing pipeline connection...";
+      chatLog.appendChild(loaderMsg);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      try {
+        // Fetch route pointing straight to /api/chat/ mapping view
+        const response = await fetch("/api/chat/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+        // Replace loader message with real API response text
+        loaderMsg.innerText = data.reply;
+      } catch (error) {
+        loaderMsg.innerText = "Connection lost. Please ensure environment endpoint is online.";
+      }
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Action triggers
+    sendBtn.addEventListener("click", sendMessage);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+  });
+</script>
+{% endblock content %}

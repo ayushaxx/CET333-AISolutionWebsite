@@ -1,0 +1,589 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  :root {
+    --cyber-black: #05050a;
+    --cyber-dark: #0b0b14;
+    --cyber-gray: #161624;
+    --neon-cyan: #00f2fe;
+    --neon-violet: #9d4edd;
+    --matrix-glow: rgba(0, 242, 254, 0.15);
+    --text-neon: #e0e0ff;
+    --text-dim: #7e7e9a;
+    --glass-border: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Grid overlay lines */
+  .cyber-grid {
+    background-color: var(--cyber-black) !important;
+    color: var(--text-neon) !important;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-image: 
+      linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    min-height: 100vh;
+    padding-bottom: 2px;
+    overflow-x: hidden;
+  }
+
+  /* Typography overrides */
+  .cyber-grid h1, .cyber-grid h2, .cyber-grid h3, .cyber-grid h4, .cyber-grid h5, .cyber-grid h6, .cyber-grid p, .cyber-grid span, .cyber-grid td {
+    color: var(--text-neon);
+  }
+
+  .text-dim {
+    color: var(--text-dim) !important;
+  }
+
+  /* Hero Section Layout */
+  .hero-terminal {
+    position: relative;
+    padding: 140px 0 80px 0;
+    background: radial-gradient(circle at 50% 30%, rgba(157, 78, 221, 0.08), transparent 60%);
+  }
+
+  .btn-cyber-primary {
+    background: transparent;
+    color: var(--neon-cyan) !important;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 4px;
+    padding: 14px 36px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 15px var(--matrix-glow);
+  }
+  .btn-cyber-primary:hover {
+    background: var(--neon-cyan);
+    color: var(--cyber-black) !important;
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-cyber-secondary {
+    background: rgba(22, 22, 36, 0.6);
+    color: #ffffff !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    padding: 14px 36px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease-in-out;
+  }
+  .btn-cyber-secondary:hover {
+    border-color: var(--neon-violet);
+    color: var(--neon-violet) !important;
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Main Panel Structure */
+  .panel-mainframe {
+    background: rgba(11, 11, 20, 0.8) !important;
+    backdrop-filter: blur(15px);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    border-left: 3px solid var(--neon-violet);
+  }
+
+  .spec-sidebar {
+    background: rgba(6, 6, 12, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+  }
+
+  /* Tag Display */
+  .hud-tag {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--neon-cyan) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+  }
+
+  /* Reviews Cards */
+  .review-terminal-block {
+    background: rgba(11, 11, 20, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  .review-terminal-block:hover {
+    border-color: rgba(0, 242, 254, 0.2);
+    background: rgba(11, 11, 20, 0.9);
+  }
+
+  .neural-avatar {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 4px !important;
+    border: 1px solid var(--neon-cyan);
+    padding: 3px;
+    background: var(--cyber-black);
+  }
+
+  /* Partner Logo Sizing & Fixed Brightness Filter */
+  .node-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.65;
+    transition: all 0.3s ease;
+    max-height: 55px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .node-logo:hover {
+    filter: brightness(0) invert(1) drop-shadow(0 0 8px var(--neon-cyan));
+    opacity: 1;
+  }
+
+  .text-cyber-gradient {
+    background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-violet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Floating Chat Terminal layout settings */
+  .chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99999;
+    font-family: monospace;
+  }
+
+  .chat-bubble-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .chat-bubble-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+  }
+
+  .chat-bubble-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .terminal-box {
+    display: none;
+    width: 380px;
+    height: 480px;
+    background: rgba(11, 11, 20, 0.95);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+    border-radius: 6px;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+  }
+
+  .terminal-header {
+    background: rgba(22, 22, 36, 0.9);
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .terminal-title {
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .terminal-close {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+  .terminal-close:hover {
+    color: #ff4a4a;
+  }
+
+  .terminal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .msg-block {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: rgba(157, 78, 221, 0.2);
+    border: 1px solid var(--neon-violet);
+    color: #fff;
+  }
+  .msg-ai {
+    align-self: flex-start;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: var(--text-neon);
+  }
+
+  .terminal-footer {
+    padding: 10px;
+    background: rgba(6, 6, 12, 0.9);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-input {
+    flex: 1;
+    background: var(--cyber-black);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  .terminal-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  }
+
+  .terminal-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 0 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+  }
+  .terminal-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--cyber-black);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  }
+</style>
+
+<div class="cyber-grid">
+
+  <section class="hero-terminal text-center">
+    <div class="container position-relative z-1">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8 px-4">
+          <h1 class="display-3 fw-bold mb-4 font-monospace uppercase text-white">
+            Fast & Secure <br><span class="text-cyber-gradient">Cloud Servers</span>
+          </h1>
+          <p class="mx-auto fs-5 mb-5 text-dim" style="max-width: 680px; line-height: 1.7;">
+            Deploy fast, independent servers built across global regions. Upgrade your old infrastructure today with real-time tracking, reliable uptime, and quick automation.
+          </p>
+          <div class="action-buttons d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#" class="btn btn-cyber-primary btn-lg">Launch Server</a>
+            <a href="{% url 'contact_form' %}" class="btn btn-cyber-secondary btn-lg">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" style="background: rgba(11, 11, 20, 0.6); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+    <div class="container">
+      <div class="row align-items-center g-4 text-center">
+        <div class="col-12">
+          <span class="font-monospace small tracking-wider text-uppercase text-dim d-block mb-4" style="font-size: 0.85rem;">OUR PARTNERS</span>
+        </div>
+        <div class="col-md-6 d-flex justify-content-center align-items-center">
+  <div class="d-flex flex-nowrap justify-content-center align-items-center gap-4 text-center">
+    
+    <div>
+      <img src="{% static 'img/logo11.jpg' %}" class="img-fluid logo-item" alt="Company Logo 1">
+    </div>
+    
+    <div>
+      <img src="{% static 'img/logo25.jpg' %}" class="img-fluid logo-item" alt="Company Logo 2">
+    </div>
+    
+    <div>
+      <img src="{% static 'img/logo44.jpg' %}" class="img-fluid logo-item" alt="Company Logo 3">
+    </div>
+    
+    <div>
+      <img src="{% static 'img/logo123.jpg' %}" class="img-fluid logo-item" alt="Company Logo 4">
+    </div>
+    
+    <div>
+      <img src="{% static 'img/logo12345.jpg' %}" class="img-fluid logo-item" alt="Company Logo 5">
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Standardizes sizing so they share a uniform alignment height */
+  .logo-item {
+    max-height: 50px; 
+    width: auto;
+    object-fit: contain;
+  }
+</style>
+                 </div>
+    </div>
+  </section>
+
+  <section class="py-5 my-4">
+    <div class="container py-4">
+      <div class="row g-5">
+        
+        <div class="col-lg-7">
+          <div class="hud-tag mb-2">Core Features</div>
+          <h2 class="fw-bold text-white mb-4 font-monospace">Our Network Services</h2>
+          
+          <div class="panel-mainframe p-4 mb-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="p-2 rounded bg-cyber-gray" style="border: 1px solid var(--glass-border);">
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Icon" width="24" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(160deg);">
+              </div>
+              <div>
+                <h5 class="fw-bold text-white font-monospace">01 High-Speed Performance</h5>
+                <p class="small text-dim mb-0" style="line-height: 1.6;">Find and remove speed issues instantly. Our system checks your traffic patterns right away and keeps your apps running fast without slowing down your database requests.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-mainframe p-4 mb-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="p-2 rounded bg-cyber-gray" style="border: 1px solid var(--glass-border);">
+                <img src="https://cdn-icons-png.flaticon.com/512/236/236831.png" alt="Icon" width="24" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(240deg);">
+              </div>
+              <div>
+                <h5 class="fw-bold text-white font-monospace">02 Threat Testing</h5>
+                <p class="small text-dim mb-0" style="line-height: 1.6;">Run security diagnostics on your active server systems. Our live checks connect directly to your containers to look for errors and find issues with zero system downtime.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-mainframe p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="p-2 rounded bg-cyber-gray" style="border: 1px solid var(--glass-border);">
+                <img src="https://cdn-icons-png.flaticon.com/512/860/860814.png" alt="Icon" width="24" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(120deg);">
+              </div>
+              <div>
+                <h5 class="fw-bold text-white font-monospace">03 Total Data Protection</h5>
+                <p class="small text-dim mb-0" style="line-height: 1.6;">Keep your secure data isolated and safe. We use strong math-based encryption keys to protect your files and data logs across all server locations around the world.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="spec-sidebar p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h4 class="fw-bold text-white font-monospace mb-3">Sunderland Hub Station</h4>
+              <p class="small text-dim mb-4" style="line-height: 1.7;">
+                Operating straight from the Sunderland tech base, our server hub replaces slow systems. By connecting smart networks into business data lines, we provide powerful servers that run on their own and easily grow as your team expands.
+              </p>
+            </div>
+            
+            <div class="pt-3 border-top" style="border-top-color: rgba(255,255,255,0.05) !important;">
+              <img src="{% static 'img/side_img.jpg' %}" alt="Network Layout Diagram" class="img-fluid w-100 rounded" style="filter: grayscale(20%) contrast(110%); border: 1px solid rgba(0, 242, 254, 0.2);">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 mb-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <div class="hud-tag mb-2">User Feedback</div>
+        <h2 class="fw-bold text-white font-monospace">System Performance Logs</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="review-terminal-block p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="font-monospace small" style="line-height: 1.6;">
+              "SETUP WAS EASY. INSTANTLY SAVED TIME ON THE VERY FIRST LAYER. OUR APP RUNTIME WAS SPEEDED UP BY 80%."
+            </p>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-top: 1px solid rgba(255,255,255,0.05) !important;">
+              <img src="{% static 'img/diego.jpg' %}" alt="Ayush Profile" class="neural-avatar">
+              <div>
+                <h6 class="m-0 fw-bold text-white font-monospace" style="font-size: 0.9rem;">Diego</h6>
+                <span class="font-monospace text-uppercase" style="font-size: 0.7rem; color: var(--neon-cyan);">CO-FOUNDER TechCorp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="review-terminal-block p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="font-monospace small" style="line-height: 1.6;">
+              "SERVER DATA STAYS COMPLETELY SAFE EVEN UNDER HEAVY TRAFFIC CONDITIONS. THE TECH SUPPORT TEAM IS VERY RESPONSIVE."
+            </p>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-top: 1px solid rgba(255,255,255,0.05) !important;">
+              <img src="{% static 'img/Heenaa.jpg' %}" alt="Heena Profile" class="neural-avatar">
+              <div>
+                <h6 class="m-0 fw-bold text-white font-monospace" style="font-size: 0.9rem;">Heena</h6>
+                <span class="font-monospace text-uppercase" style="font-size: 0.7rem; color: var(--neon-cyan);">CEO NextWave Tech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <div class="review-terminal-block p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="font-monospace small" style="line-height: 1.6;">
+              "OUR CENTRAL WORKSPACE WAS OVERHAULED WITH NEW SYSTEM INTERFACES. INTERNAL CODE IS RUNNING ON AUTOPILOT WITHOUT ERRORS."
+            </p>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-top: 1px solid rgba(255,255,255,0.05) !important;">
+              <img src="{% static 'img/anjana.jpg' %}" alt="Anjana Profile" class="neural-avatar">
+              <div>
+                <h6 class="m-0 fw-bold text-white font-monospace" style="font-size: 0.9rem;">Anjana</h6>
+                <span class="font-monospace text-uppercase" style="font-size: 0.7rem; color: var(--neon-cyan);">BOARD DIRECTOR PeopleFirst Inc.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="chatbot-container">
+    <button class="chat-bubble-toggle" id="chatToggleBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C6.477 2 2 6.119 2 11.2c0 2.525 1.085 4.811 2.859 6.467-.253.992-.93 2.766-1.025 3.012-.11.282.083.585.382.522 2.86-.606 4.708-1.583 5.485-2.032A12.44 12.44 0 0012 20.4c5.523 0 10-4.119 10-9.2C22 6.119 17.523 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
+      </svg>
+    </button>
+
+    <div class="terminal-box" id="terminalWindow">
+      <div class="terminal-header">
+        <span class="terminal-title">Support Assistant</span>
+        <button class="terminal-close" id="chatCloseBtn">×</button>
+      </div>
+      <div class="terminal-body" id="chatLog">
+        <div class="msg-block msg-ai">
+          System operational. I am Core Assistant. How can I help you optimize your infrastructure configurations today?
+        </div>
+      </div>
+      <div class="terminal-footer">
+        <input type="text" id="userInput" class="terminal-input" placeholder="Type your message here..." autocomplete="off">
+        <button id="sendBtn" class="terminal-btn">ASK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const chatToggleBtn = document.getElementById("chatToggleBtn");
+      const terminalWindow = document.getElementById("terminalWindow");
+      const chatCloseBtn = document.getElementById("chatCloseBtn");
+      const userInput = document.getElementById("userInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const chatLog = document.getElementById("chatLog");
+
+      // Open / Close Terminal functions
+      chatToggleBtn.addEventListener("click", () => {
+        terminalWindow.style.display = "flex";
+      });
+      chatCloseBtn.addEventListener("click", () => {
+        terminalWindow.style.display = "none";
+      });
+
+      // Send Message to Django view
+      async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        // Append user query to logs
+        const userMsg = document.createElement("div");
+        userMsg.className = "msg-block msg-user";
+        userMsg.innerText = text;
+        chatLog.appendChild(userMsg);
+        userInput.value = "";
+        chatLog.scrollTop = chatLog.scrollHeight;
+
+        // Append temporary loader message
+        const loaderMsg = document.createElement("div");
+        loaderMsg.className = "msg-block msg-ai";
+        loaderMsg.innerText = "Processing pipeline connection...";
+        chatLog.appendChild(loaderMsg);
+        chatLog.scrollTop = chatLog.scrollHeight;
+
+        try {
+          // Fetch route pointing straight to /api/chat/ mapping view
+          const response = await fetch("/api/chat/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: text })
+          });
+
+          const data = await response.json();
+          // Replace loader message with real API response text
+          loaderMsg.innerText = data.reply;
+        } catch (error) {
+          loaderMsg.innerText = "Connection lost. Please ensure environment endpoint is online.";
+        }
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      // Action triggers
+      sendBtn.addEventListener("click", sendMessage);
+      userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+    });
+  </script>
+
+</div>
+
+{% endblock content %}
